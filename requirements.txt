@@ -1,0 +1,13 @@
+# Versões usadas para gerar os resultados do artigo, com Python 3.13.12.
+# Instalação: python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt
+numpy==2.4.4
+scipy==1.17.1
+pandas==3.0.2
+statsmodels==0.14.6
+matplotlib==3.10.8
+openpyxl==3.1.5
+requests==2.33.1
+# Fora do pip:
+#   - LaTeX com o pacote lmodern (as figuras usam text.usetex), por exemplo TeX Live 2025;
+#   - só para refazer a coleta original: R 4.5.3 com rbcb 0.1.14, ipeadatar 0.2.1,
+#     dplyr 1.2.1, lubridate 1.9.5 e readr 2.2.0 (Code/R/rodar_coleta.sh).

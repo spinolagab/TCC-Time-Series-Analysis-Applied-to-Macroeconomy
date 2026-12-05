@@ -1,0 +1,6 @@
+Coleta feita em 2026-10-30 00:13 por coletar_series_corrigidas.py.
+sgs20539: saldo da carteira de credito - total (SFN), R$ milhoes correntes, mensal.
+sgs27788: M1, mensal (so para conferir o deflator contra Code/R/<pasta>/M1_real.csv).
+PRECOS12_IPCA12: IPCA, indice (dez/1993 = 100), mensal, Ipeadata.
+bis: credito ao setor privado nao financeiro, todos os setores, valor de mercado,
+     moeda domestica (R$ bilhoes), ajustado para quebras; trimestral, fim de periodo.

@@ -1,0 +1,38 @@
+=== medias_trimestrais ===
+config           d.ancora  aceit.% sd hiato  Chol    PF Sinal c(C,PF)  c(C,S) c(PF,S)
+credito_sem_TT      -0.11   13.333     0.41  0.21  0.25  0.12   +0.69   +0.36   +0.30
+credito_com_TT      -0.11   15.385     0.41  0.20  0.25  0.10   +0.68   +0.34   +0.30
+embi_sem_TT         +1.90   11.765     0.55  0.30  0.51  0.21   +0.83   +0.57   +0.73
+embi_com_TT         +1.90   10.526     0.55  0.29  0.51  0.20   +0.83   +0.57   +0.74
+
+correlacao SEM-vs-COM TT (serie inteira | so 2003-2008), credito:
+  Cholesky: +0.99 | +0.99
+  PF:       +1.00 | +1.00
+  Sinal:    +1.00 | +1.00
+  media |contribuicao| em 2003-2008, sem TT vs com TT: Chol 0.07 vs 0.07  PF 0.10 vs 0.10  Sinal 0.03 vs 0.03
+
+correlacao SEM-vs-COM TT (serie inteira | so 2003-2008), embi:
+  Cholesky: +1.00 | +1.00
+  PF:       +1.00 | +1.00
+  Sinal:    +1.00 | +1.00
+  media |contribuicao| em 2003-2008, sem TT vs com TT: Chol 0.19 vs 0.18  PF 0.37 vs 0.37  Sinal 0.13 vs 0.13
+
+=== ultimo_mes_trimestre ===
+config           d.ancora  aceit.% sd hiato  Chol    PF Sinal c(C,PF)  c(C,S) c(PF,S)
+credito_sem_TT      -1.95   50.000     0.43  0.20  0.14  0.13   +0.43   +0.09   +0.26
+credito_com_TT      -1.95   50.000     0.44  0.19  0.15  0.12   +0.44   +0.12   +0.26
+embi_sem_TT         +0.97   16.667     0.50  0.28  0.37  0.18   +0.90   +0.46   +0.62
+embi_com_TT         +0.97   18.182     0.51  0.28  0.37  0.17   +0.90   +0.47   +0.63
+
+correlacao SEM-vs-COM TT (serie inteira | so 2003-2008), credito:
+  Cholesky: +0.99 | +0.99
+  PF:       +1.00 | +1.00
+  Sinal:    +1.00 | +1.00
+  media |contribuicao| em 2003-2008, sem TT vs com TT: Chol 0.08 vs 0.08  PF 0.06 vs 0.06  Sinal 0.04 vs 0.03
+
+correlacao SEM-vs-COM TT (serie inteira | so 2003-2008), embi:
+  Cholesky: +1.00 | +1.00
+  PF:       +1.00 | +1.00
+  Sinal:    +1.00 | +1.00
+  media |contribuicao| em 2003-2008, sem TT vs com TT: Chol 0.17 vs 0.17  PF 0.23 vs 0.23  Sinal 0.08 vs 0.07
+

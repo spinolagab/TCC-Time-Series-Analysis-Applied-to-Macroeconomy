@@ -1,0 +1,10 @@
+Calibracao em pseudo-tempo real (R3). Minimos por base, painel e conversao:
+  corrigido 11var medias_trimestrais    min variancia em 0.5   | min RMSE em 0.5   | variancia no minimo 52.5% menor que em 0,05
+  corrigido 13var medias_trimestrais    min variancia em 0.5   | min RMSE em 0.5   | variancia no minimo 59.9% menor que em 0,05
+  corrigido 11var ultimo_mes_trimestre  min variancia em 0.3   | min RMSE em 0.3   | variancia no minimo 52.3% menor que em 0,05
+  corrigido 13var ultimo_mes_trimestre  min variancia em 0.3   | min RMSE em 0.3   | variancia no minimo 51.9% menor que em 0,05
+  nominal   11var medias_trimestrais    min variancia em 0.3   | min RMSE em 0.5   | variancia no minimo 54.0% menor que em 0,05
+  nominal   13var medias_trimestrais    min variancia em 0.3   | min RMSE em 0.5   | variancia no minimo 58.4% menor que em 0,05
+  nominal   11var ultimo_mes_trimestre  min variancia em 0.3   | min RMSE em 0.3   | variancia no minimo 53.2% menor que em 0,05
+  nominal   13var ultimo_mes_trimestre  min variancia em 0.3   | min RMSE em 0.3   | variancia no minimo 53.7% menor que em 0,05
+Leitura pela regra R3 (corrigido, 11 variaveis, variancia; minimos [0.5, 0.3]): corrobora lambda acima de 0,05

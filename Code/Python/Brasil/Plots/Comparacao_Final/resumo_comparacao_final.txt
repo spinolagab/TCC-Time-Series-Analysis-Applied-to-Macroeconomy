@@ -1,0 +1,14 @@
+
+=== medias_trimestrais ===
+especificacao                amostra              d.ancora  aceit.% sd hiato  Chol    PF Sinal c(C,PF)  c(C,S) c(PF,S)
+A) EMBI-so                   2003T1-2024T2           +1.90   11.765     0.55  0.30  0.51  0.21   +0.83   +0.57   +0.73
+B) Credito-so (truncado)     2003T1-2024T2           -0.11   16.667     0.55  0.29  0.60  0.11   +0.71   +0.26   +0.36
+D) Credito-completo          2003T1-2025T4           -0.11   13.333     0.41  0.21  0.25  0.12   +0.69   +0.36   +0.30
+C) Hibrido: Cholesky e PF iguais a (B); Sign igual a (A) -- mesma amostra 2003T1-2024T2
+
+=== ultimo_mes_trimestre ===
+especificacao                amostra              d.ancora  aceit.% sd hiato  Chol    PF Sinal c(C,PF)  c(C,S) c(PF,S)
+A) EMBI-so                   2003T1-2024T2           +0.97   16.667     0.50  0.28  0.37  0.18   +0.90   +0.46   +0.62
+B) Credito-so (truncado)     2003T1-2024T2           -1.95   50.000     0.50  0.27  0.49  0.13   +0.62   +0.26   +0.49
+D) Credito-completo          2003T1-2025T4           -1.95   50.000     0.43  0.20  0.14  0.13   +0.43   +0.09   +0.26
+C) Hibrido: Cholesky e PF iguais a (B); Sign igual a (A) -- mesma amostra 2003T1-2024T2

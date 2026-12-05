@@ -1,0 +1,20 @@
+Resumo decisivo (Cholesky/penalidade na direcao dos EUA, de 4; bandas de 68% que excluem zero, de 8)
+         variante amostrador                            linha  chol_dir_0,05  pf_dir_0,05  bandas_0,05    lam_0,05  chol_dir_otimo ML  pf_dir_otimo ML  bandas_otimo ML lam_otimo ML
+          nominal    autores                 amostra completa              4            3            0 0.050/0.050                  4                0                2  0.226/0.222
+          nominal    autores       ate 2019T4, mesmas quebras              4            4            5 0.050/0.050                  4                4                7  0.233/0.222
+          nominal    autores ate 2019T4, quebras redetectadas              4            4            0 0.050/0.050                  4                4                2  0.237/0.219
+        principal    autores                 amostra completa              3            0            0 0.050/0.050                  3                0                1  0.235/0.230
+        principal    autores       ate 2019T4, mesmas quebras              4            0            0 0.050/0.050                  4                4                3  0.246/0.240
+        principal    autores ate 2019T4, quebras redetectadas              4            3            0 0.050/0.050                  4                4                4  0.264/0.236
+credreal_ipcataxa    autores                 amostra completa              1            0            0 0.050/0.050                  1                0                0  0.231/0.221
+credreal_ipcataxa    autores       ate 2019T4, mesmas quebras              4            1            0 0.050/0.050                  4                4                4  0.237/0.215
+credreal_ipcataxa    autores ate 2019T4, quebras redetectadas              4            4            0 0.050/0.050                  4                4                4  0.253/0.214
+              bis    autores                 amostra completa              2            0            0 0.050/0.050                  3                0                0  0.208/0.219
+              bis    autores       ate 2019T4, mesmas quebras              2            0            0 0.050/0.050                  2                2                2  0.210/0.218
+              bis    autores ate 2019T4, quebras redetectadas              2            4            0 0.050/0.050                  3                4                2  0.220/0.214
+        principal  conjugado                 amostra completa              3            0            0 0.050/0.050                  3                0                0  0.235/0.230
+        principal  conjugado       ate 2019T4, mesmas quebras              4            0            0 0.050/0.050                  4                4                3  0.246/0.240
+        principal  conjugado ate 2019T4, quebras redetectadas              4            3            0 0.050/0.050                  4                4                3  0.264/0.236
+
+R5(c) BIS x principal: maior diferenca de bandas num bloco de 4 = 2 -> cobertura entra como limitacao
+R7 amostrador conjugado x autores: maior diferenca num bloco de 8 = 1 -> imaterial

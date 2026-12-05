@@ -1,0 +1,7 @@
+DIAGNOSTICO EXPLORATORIO (definido em 21/10/2026, depois de ver o Teste 1, antes de calcular este diagnostico)
+Igual ao Teste 1, mas a media e as escalas do prior (variancias de AR(4) sem constante, divisor n - p) tambem
+excluem 2020T1-2021T4. lambda = otimo da verossimilhanca marginal nesta convencao. Cholesky e penalidade,
+2 janelas x 2 conversoes, mesma semente. Reporta-se direcao e bandas de 68% qualquer que seja o resultado.
+Leitura: serve apenas para indicar se a falha do Teste 1 vem das escalas do prior; NAO altera a leitura
+pre-registrada do Teste 1 (ENFRAQUECE).
+Gravado em 2026-10-21 14:44, antes do calculo.

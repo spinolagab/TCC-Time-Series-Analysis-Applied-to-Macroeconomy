@@ -1,0 +1,28 @@
+REGRAS FIXADAS ANTES DE RODAR (aprovadas pelo usuario em 21/10/2026)
+
+Teste 1 -- confirmatorio
+  Especificacao: principal (Credito, 11 variaveis) e restricao de sinal com o EMBI+ (12 variaveis); amostra
+  2003T1-2025T4; mesmo conjunto de quebras da especificacao principal (detectado na amostra completa);
+  equacoes de 2020T1-2021T4 fora da estimacao dos coeficientes e de Sigma, mas dentro do ciclo e das
+  decomposicoes; media e escalas do prior calculadas com a amostra inteira (mesma convencao do calculo da
+  verossimilhanca marginal). lambda = 0,05 e o otimo da verossimilhanca marginal com essa exclusao.
+  Resultados: a mesma lista fixa de robustez_quebras.py / artigo_prepandemia.py.
+  Regra de leitura (lambda otimo; Cholesky e penalidade; 2 janelas x 2 conversoes = 8 casos):
+    - direcao americana em 8 de 8 e bandas de 68% que excluem zero em pelo menos 6 de 8 -> confirma que a
+      distorcao vem das observacoes da pandemia (o texto passa a afirma-lo com mais forca);
+    - bandas de 68% que excluem zero em no maximo 2 de 8 -> o resultado sem a pandemia depende de encerrar a
+      amostra em 2019T4 (o texto passa a dize-lo);
+    - qualquer outro caso -> inconclusivo, reportado como tal.
+  O resultado e reportado no artigo qualquer que seja.
+
+Teste 2 -- dependencia das quebras
+  Amostra ate 2019T4, especificacao principal, lambda otimo da verossimilhanca marginal de cada variante.
+  Conjunto A = quebras da especificacao principal; conjunto B = quebras redetectadas ate 2019T4. Para cada
+  serie em que A e B diferem, troca-se so a quebra dessa serie (A->B e B->A), medindo direcao e bandas de
+  68% (Cholesky e penalidade, 2 janelas). Quebra decisiva: aquela cuja troca, sozinha, muda em 2 ou mais o
+  numero de bandas que excluem zero numa conversao, em qualquer dos sentidos. A quebra decisiva e depois
+  confrontada com evidencia economica externa; o resultado entra no artigo qualquer que seja.
+
+Mesma semente para todas as variantes de cada teste (numeros aleatorios comuns), 1.000 sorteios.
+
+Gravado em 2026-10-21 14:22, antes do calculo.

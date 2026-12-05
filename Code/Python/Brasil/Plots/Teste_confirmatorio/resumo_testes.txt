@@ -1,0 +1,26 @@
+Teste 1, lambda otimo: direcao 6/8, bandas de 68% excluindo zero 1/8 -> ENFRAQUECE: o resultado sem a pandemia depende de encerrar a amostra em 2019T4
+
+Teste 2, medias_trimestrais: bandas que excluem zero com A = 4/4, com B = 1/4
+   A->B Credito              2013.9166666666667 -> 2015.4166666666667: 0/4 (variacao -4)  <- DECISIVA
+   B->A Credito              2015.4166666666667 -> 2013.9166666666667: 4/4 (variacao +3)  <- DECISIVA
+   A->B M1                   None -> 2011.1666666666667: 4/4 (variacao +0)
+   B->A M1                   2011.1666666666667 -> None: 0/4 (variacao -1)
+   A->B M2                   None -> 2012.1666666666667: 4/4 (variacao +0)
+   B->A M2                   2012.1666666666667 -> None: 1/4 (variacao +0)
+   A->B PIB                  None -> 2013.6666666666667: 4/4 (variacao +0)
+   B->A PIB                  2013.6666666666667 -> None: 0/4 (variacao -1)
+   A->B Producao_Industrial  None -> 2008.9166666666667: 4/4 (variacao +0)
+   B->A Producao_Industrial  2008.9166666666667 -> None: 1/4 (variacao +0)
+   A->B Selic                2006.9166666666667 -> 2006.6666666666667: 4/4 (variacao +0)
+   B->A Selic                2006.6666666666667 -> 2006.9166666666667: 1/4 (variacao +0)
+Teste 2, ultimo_mes_trimestre: bandas que excluem zero com A = 3/4, com B = 1/4
+   A->B Credito              2013.6666666666667 -> 2015.1666666666667: 0/4 (variacao -3)  <- DECISIVA
+   B->A Credito              2015.1666666666667 -> 2013.6666666666667: 4/4 (variacao +3)  <- DECISIVA
+   A->B M1                   None -> 2010.9166666666667: 3/4 (variacao +0)
+   B->A M1                   2010.9166666666667 -> None: 1/4 (variacao +0)
+   A->B M2                   None -> 2012.4166666666667: 4/4 (variacao +1)
+   B->A M2                   2012.4166666666667 -> None: 2/4 (variacao +1)
+   A->B PIB                  None -> 2013.6666666666667: 4/4 (variacao +1)
+   B->A PIB                  2013.6666666666667 -> None: 0/4 (variacao -1)
+   A->B Volatilidade_VIX     None -> 2009.6666666666667: 4/4 (variacao +1)
+   B->A Volatilidade_VIX     2009.6666666666667 -> None: 1/4 (variacao +0)

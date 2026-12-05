@@ -1,0 +1,61 @@
+.env
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# arquivos auxiliares da compilação do LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# saída intermediária da reprodução americana (278 MB, acima do limite de 100 MB do GitHub);
+# é regenerada por Code/Python/TraduçãoPy/GenerateBasicResults.py e não é lida pelo pipeline brasileiro
+Code/Python/TraduçãoPy/sign_results.npz
+
+# anotações de reuniões e rascunhos de trabalho: não fazem parte do repositório
+Notebook/*.txt
+Notebook/ECONOMIC_CYCLES_ANALYSIS.ipynb
+Data/BR_*_raw.csv
+Data/US_*.csv
+
+# --- Code/Python/Brasil_credito_real/ -----------------------------------------------------------
+# A versão entregue (crédito em valores correntes) usa desta pasta só as rotinas abaixo e o que elas
+# leem (painéis e dados do próprio diretório). O restante da pasta não é versionado.
+Code/Python/Brasil_credito_real/*.py
+!Code/Python/Brasil_credito_real/br_ancora.py
+!Code/Python/Brasil_credito_real/build_panel.py
+!Code/Python/Brasil_credito_real/build_panel_sa.py
+!Code/Python/Brasil_credito_real/build_panel_embi.py
+!Code/Python/Brasil_credito_real/build_panel_fbkf.py
+!Code/Python/Brasil_credito_real/calibrar_lambda_pseudo_tempo_real.py
+!Code/Python/Brasil_credito_real/checagem_monte_carlo.py
+!Code/Python/Brasil_credito_real/checagem_monte_carlo_nominal.py
+!Code/Python/Brasil_credito_real/comparar_ciclos_br_eua.py
+!Code/Python/Brasil_credito_real/controle_eua_desenho_brasileiro.py
+!Code/Python/Brasil_credito_real/GenerateBasicResults_BR.py
+!Code/Python/Brasil_credito_real/hiato_financeiras_eua_reduzido.py
+!Code/Python/Brasil_credito_real/posterior_contrafactuais.py
+!Code/Python/Brasil_credito_real/resumo_decisivo_variantes.py
+!Code/Python/Brasil_credito_real/robustez_limiar_agregacao_nominal.py
+!Code/Python/Brasil_credito_real/verossimilhanca_marginal.py
+Code/Python/Brasil_credito_real/*.sh
+Code/Python/Brasil_credito_real/REGRAS_PRE_REGISTRADAS_05nov.*
+Code/Python/Brasil_credito_real/Plots/*
+!Code/Python/Brasil_credito_real/Plots/Calibracao_pseudo_tempo_real/
+!Code/Python/Brasil_credito_real/Plots/Resumo_decisivo/
+Code/Python/Brasil_credito_real/Plots/Resumo_decisivo/checagem_monte_carlo.csv
+!Code/Python/Brasil_credito_real/Plots/Robustez_09nov_nominal/
+!Code/Python/Brasil_credito_real/Plots/Robustez_05nov/
+Code/Python/Brasil_credito_real/Plots/Robustez_05nov/*
+!Code/Python/Brasil_credito_real/Plots/Robustez_05nov/hiato_financeiras_eua_reduzido.txt
+!Code/Python/Brasil_credito_real/Plots/Artigo_v5/
+Code/Python/Brasil_credito_real/Plots/Artigo_v5/*
+!Code/Python/Brasil_credito_real/Plots/Artigo_v5/figuras/
+Code/Python/Brasil_credito_real/Plots/Artigo_v5/figuras/*
+!Code/Python/Brasil_credito_real/Plots/Artigo_v5/figuras/dados_figuras.npz

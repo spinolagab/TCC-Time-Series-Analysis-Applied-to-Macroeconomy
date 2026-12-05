@@ -1,0 +1,11 @@
+Resumo (Cholesky dir. / penalidade dir. / bandas), lambda 0,05 | otimo:
+  limiar20  amostra completa                   4/4/0    | 4/0/0    (otimo 0.225/0.236)
+  limiar20  ate 2019T4, mesmas quebras         4/4/2    | 4/4/5    (otimo 0.229/0.234)
+  limiar20  ate 2019T4, quebras redetectadas   4/4/0    | 4/4/1    (otimo 0.232/0.211)
+  misto     amostra completa                   2/2/0    | 2/0/0    (otimo 0.204)
+  misto     ate 2019T4, mesmas quebras         2/2/1    | 2/2/3    (otimo 0.203)
+  misto     ate 2019T4, quebras redetectadas   2/2/0    | 2/2/3    (otimo 0.218)
+Leitura limiar20: maior diferenca = 3 -> reportar como sensibilidade
+Leitura misto: (a) ok [(2, 2, 0), (2, 0, 0)]; (b) falha [(2, 2, 1), (2, 2, 3)] -> reportar como sensibilidade
+misto: correlacao hiato BR x EUA (2003T1-2020T1), lambda 0,05 (0.050): +0.062
+misto: correlacao hiato BR x EUA (2003T1-2020T1), lambda otimo (0.204): +0.089

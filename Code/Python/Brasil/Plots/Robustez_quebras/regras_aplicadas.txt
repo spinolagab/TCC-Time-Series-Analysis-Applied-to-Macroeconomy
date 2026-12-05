@@ -1,0 +1,4 @@
+medias_trimestrais | A (amostra completa): Consumo 2014.42, Cap_Utilizacao 2015.42, Selic 2006.92, M1 2021.17, Credito 2013.92, Volatilidade_VIX 2009.67
+medias_trimestrais | B (ate 2024T2): PIB 2020.67, Consumo 2014.42, Cap_Utilizacao 2015.42, Selic 2006.92, Credito 2013.92, Volatilidade_VIX 2009.67
+ultimo_mes_trimestre | A (amostra completa): Consumo 2014.42, Cap_Utilizacao 2015.42, Selic 2006.67, M1 2021.17, Credito 2013.67
+ultimo_mes_trimestre | B (ate 2024T2): PIB 2020.67, Consumo 2014.42, Cap_Utilizacao 2015.42, Selic 2006.67, Credito 2013.67

@@ -1,0 +1,5 @@
+painel,conversao,melhor_lambda_variancia,melhor_lambda_rmse,var_lambda005,var_minima,reducao_pct
+11var,médias trimestrais,0.5,0.5,0.618590,0.460465,25.6
+13var,médias trimestrais,0.3,0.01,0.603843,0.465587,22.9
+11var,último mes trimestre,0.3,0.3,0.625854,0.426497,31.9
+13var,último mes trimestre,0.3,0.3,0.607140,0.435968,28.2

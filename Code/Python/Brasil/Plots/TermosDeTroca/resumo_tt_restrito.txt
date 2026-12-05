@@ -1,0 +1,30 @@
+=== Issue #10: termos de troca com restricao de sinal negativa, lambda=0.05 fixo ===
+
+=== medias_trimestrais ===
+
+âncora credito: variação dos termos de troca 2008T3->T4 = -7.38 (cai, restrição deve funcionar)
+                      aceit.% sd hiato  Chol    PF Sinal
+TT sem restrição       15.385     0.41  0.20  0.25  0.10
+TT com restrição        7.143     0.41  0.20  0.25  0.10
+correlação Sign+Narrative, sem-vs-com restrição: +0.936 (Cholesky e PF não leem essa restrição, não mudam)
+
+âncora embi: variação dos termos de troca 2008T3->T4 = -7.38 (cai, restrição deve funcionar)
+                      aceit.% sd hiato  Chol    PF Sinal
+TT sem restrição       10.526     0.55  0.29  0.51  0.20
+TT com restrição        7.143     0.55  0.29  0.51  0.20
+correlação Sign+Narrative, sem-vs-com restrição: +0.987 (Cholesky e PF não leem essa restrição, não mudam)
+
+=== ultimo_mes_trimestre ===
+
+âncora credito: variação dos termos de troca 2008T3->T4 = -7.68 (cai, restrição deve funcionar)
+                      aceit.% sd hiato  Chol    PF Sinal
+TT sem restrição       50.000     0.44  0.19  0.15  0.12
+TT com restrição       40.000     0.44  0.19  0.15  0.13
+correlação Sign+Narrative, sem-vs-com restrição: +0.970 (Cholesky e PF não leem essa restrição, não mudam)
+
+âncora embi: variação dos termos de troca 2008T3->T4 = -7.68 (cai, restrição deve funcionar)
+                      aceit.% sd hiato  Chol    PF Sinal
+TT sem restrição       18.182     0.51  0.28  0.37  0.17
+TT com restrição       13.333     0.51  0.28  0.37  0.17
+correlação Sign+Narrative, sem-vs-com restrição: +0.989 (Cholesky e PF não leem essa restrição, não mudam)
+

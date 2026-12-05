@@ -1,0 +1,24 @@
+=== Issue #9: Credito a partir de 2008-01-01 vs. amostra completa, lambda=0.05 fixo ===
+
+--- medias_trimestrais ---
+                lambda d.ancora  aceit.% sd hiato  Chol    PF Sinal
+completa         0.050    -0.11   13.333     0.41  0.21  0.25  0.12
+truncada 2008+   0.050    -0.11   15.385     0.71  0.15  0.12  0.14
+
+correlacao, na janela em comum (2008T1-2024T2), entre reestimar com amostra completa vs. truncada:
+  hiato do PIB (BN cycle): +0.79   (EMBI: +0.73)
+  contribuicao Cholesky:   +0.90   (EMBI: +0.09)
+  contribuicao PF:         +0.94   (EMBI: +0.62)
+  contribuicao Sinal:      +0.86   (EMBI: +0.88)
+
+--- ultimo_mes_trimestre ---
+                lambda d.ancora  aceit.% sd hiato  Chol    PF Sinal
+completa         0.050    -1.95   50.000     0.43  0.20  0.14  0.13
+truncada 2008+   0.050    -1.95   40.000     0.82  0.15  0.10  0.11
+
+correlacao, na janela em comum (2008T1-2024T2), entre reestimar com amostra completa vs. truncada:
+  hiato do PIB (BN cycle): +0.78   (EMBI: +0.74)
+  contribuicao Cholesky:   +0.90   (EMBI: -0.12)
+  contribuicao PF:         +0.83   (EMBI: -0.26)
+  contribuicao Sinal:      +0.77   (EMBI: +0.81)
+

@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,graphicx,amsmath,amssymb,booktabs,longtable,array,microtype}
+\usepackage{geometry,fancyhdr,setspace,titlesec,caption,hyperref}
+\geometry{left=2.5cm,right=2.5cm,top=2.75cm,bottom=2.55cm,headheight=38pt,headsep=9pt,footskip=31pt}
+\setstretch{1.12}
+\setlength{\parindent}{1.15cm}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\includegraphics[height=.72cm]{selo_55FCI.png}}\rhead{\small\thepage}
+\cfoot{\scriptsize Faculdade de Computação e Informática -- Universidade Presbiteriana Mackenzie}
+\renewcommand{\headrulewidth}{.3pt}\renewcommand{\footrulewidth}{0pt}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black}
+\newcommand{\BRW}{Berger, Richter e Wong (2022)}
+\graphicspath{{../../../Imagens/rascunhos/}{../../../Imagens/artigo/}}
+\begin{document}
+\begin{center}
+{\bfseries\large CICLOS ECONÔMICOS E FINANCEIROS NO BRASIL: UMA ADAPTAÇÃO DO MODELO DE BERGER, RICHTER E WONG}\par\vspace{.55cm}
+Gabriel Alves de Freitas Spinola Sucupira \quad | \quad Henrique Pena Ribeiro\par
+\vspace{.18cm}Orientador: Prof. Dr. Anderson Adaime de Borba\par
+\vspace{.18cm}Faculdade de Computação e Informática -- Universidade Presbiteriana Mackenzie\par
+São Paulo -- 2026
+\end{center}
+\vspace{.4cm}
+\begin{abstract}
+\noindent\textbf{Resumo.} O trabalho adapta ao Brasil o procedimento de Berger, Richter e Wong (2022) para estimar conjuntamente ciclos econômico e financeiro e examinar a contribuição de choques financeiros para a atividade. A pesquisa traduz rotinas computacionais do modelo original para Python, mapeia 23 indicadores norte-americanos a alternativas brasileiras e organiza um painel central de 11 séries, ampliado para 12 com o EMBI+ nas comparações financeiras, a partir de 2003. Aplica-se um modelo vetorial autorregressivo bayesiano (BVAR) com decomposição de Beveridge--Nelson; os choques são examinados por Cholesky, função de penalidade e restrições de sinal com informação narrativa. Testes de sensibilidade avaliam a conversão mensal--trimestral, o ajuste sazonal, a variável financeira de referência e o parâmetro de contração do prior. A comparação dos hiatos Brasil--Estados Unidos, no intervalo comum de 2003T1 a 2020T1, indica correlação contemporânea baixa e instabilidade temporal. Os contrafactuais pontuais da expansão de 2003T1--2005T4 apresentam contribuição financeira positiva na reprodução americana, mas resultados brasileiros que variam de sinal com a agregação trimestral. A adaptação computacional é viável, mas a identificação estrutural brasileira não está validada, sobretudo pela ausência de equivalente direto ao \textit{Excess Bond Premium} e pela sensibilidade às especificações.
+\par\smallskip\noindent\textbf{Palavras-chave:} ciclos econômicos; ciclos financeiros; BVAR; choques financeiros; Brasil.
+\end{abstract}
+\begin{abstract}
+\noindent\textbf{Abstract.} This study adapts the framework of Berger, Richter and Wong (2022) to Brazil to jointly estimate business and financial cycles and examine the contribution of financial shocks to economic activity. The replication code is translated from MATLAB to Python, 23 US indicators are mapped to Brazilian alternatives, and an operational panel of 11 series, expanded to 12 with EMBI+ for financial comparisons, is organized from 2003 onward. A Bayesian vector autoregression (BVAR) with Beveridge--Nelson decomposition is employed, while financial shocks are explored using Cholesky identification, penalty functions, and sign restrictions with narrative information. Robustness exercises address quarterly aggregation, seasonal adjustment, financial anchors, and prior tightness. Contemporaneous correlations between Brazilian and US estimated output gaps are low over their common sample, and rolling correlations vary substantially. Point counterfactuals for 2003Q1--2005Q4 are positive for the replicated US model, while Brazilian estimates change sign depending on quarterly aggregation. The computational adaptation is feasible, but structural identification for Brazil remains provisional because no direct counterpart to the Excess Bond Premium is available and results are specification-sensitive.
+\par\smallskip\noindent\textbf{Keywords:} business cycles; financial cycles; BVAR; financial shocks; Brazil.
+\end{abstract}
+\tableofcontents
+\section{Introdução}
+Os ciclos econômicos descrevem oscilações da atividade em torno de uma trajetória de longo prazo, enquanto os ciclos financeiros captam movimentos associados ao crédito, aos preços dos ativos e às condições de financiamento. Estudá-los separadamente pode omitir interações relevantes, especialmente quando alterações nas condições financeiras amplificam recessões ou recuperações. O artigo \textit{A Unified Approach for Jointly Estimating the Business and Financial Cycle, and the Role of Financial Factors}, de \BRW, propõe estimar conjuntamente esses componentes e investigar a parcela do ciclo econômico atribuível a choques financeiros.
+
+A transposição desse procedimento aos dados brasileiros demanda mais do que traduzir código. Diferenças institucionais, disponibilidade das séries, frequências de observação, políticas de ajuste sazonal e estrutura do mercado de crédito afetam a equivalência das variáveis e a identificação dos choques. Em particular, não foi identificado substituto brasileiro diretamente comparável ao \textit{Excess Bond Premium} (EBP), indicador que desempenha papel central na identificação do modelo norte-americano.
+
+O objetivo geral deste estudo é avaliar a possibilidade de adaptar a abordagem de \BRW{} à economia brasileira e comparar os ciclos estimados dos dois países. Os objetivos específicos são: (i) reproduzir computacionalmente as rotinas do estudo original; (ii) relacionar seus 23 indicadores a séries brasileiras, documentando substituições e lacunas; (iii) obter estimativas preliminares do ciclo e da contribuição de choques financeiros; e (iv) avaliar a sensibilidade a pré-processamento, proxy financeira e parâmetros de estimação. A investigação também examina a correlação contemporânea e móvel entre os hiatos estimados dos dois países.
+
+A contribuição do trabalho é sobretudo metodológica: uma implementação em Python acompanhada de diagnóstico explícito sobre os limites de portabilidade de um modelo estimado originalmente para os Estados Unidos. Por isso, a interpretação dos resultados enfatiza evidências verificáveis e distingue reprodução numérica, ajuste exploratório e identificação estrutural validada.
+
+A pergunta de pesquisa pode ser formulada em duas partes complementares: a dinâmica conjunta da atividade e das condições financeiras é recuperável a partir de dados brasileiros? Em caso afirmativo, os sinais, a persistência e a contribuição histórica dos choques financeiros se assemelham àqueles estimados para os Estados Unidos? A primeira parte constitui um problema de mensuração e implementação; a segunda exige identificação de choques, comparabilidade das variáveis e avaliação de incerteza. A separação é necessária porque séries cíclicas visualmente semelhantes podem resultar de choques diferentes, enquanto um mesmo choque pode produzir respostas distintas segundo a estrutura econômica de cada país.
+
+A estratégia de investigação é, portanto, sequencial. Primeiro, verifica-se a reprodução do procedimento original com dados norte-americanos. Em seguida, avalia-se a compatibilidade conceitual e temporal das medidas brasileiras e estima-se um painel inicial. Finalmente, confrontam-se especificações alternativas antes de interpretar os resultados econômicos. Essa sequência impede que o simples funcionamento do algoritmo seja confundido com validação empírica da hipótese de replicabilidade.
+
+\section{Fundamentação teórica}
+\subsection{Ciclos, decomposição de tendência e modelos vetoriais}
+A separação entre tendência e ciclo pressupõe que uma série macroeconômica contenha movimentos persistentes e flutuações transitórias. A decomposição de Beveridge--Nelson, usada no artigo de referência, extrai o componente transitório com base na trajetória de previsão de longo prazo implícita em um modelo de séries temporais. Assim, o hiato estimado não é uma medida observada diretamente, mas um resultado condicional ao conjunto de variáveis, transformações e parâmetros do modelo.
+
+O modelo de base é um VAR bayesiano (BVAR), no qual cada variável depende de suas próprias defasagens e das demais séries do sistema. De forma simplificada,
+\begin{equation}
+ y_t=c+A_1y_{t-1}+\cdots+A_py_{t-p}+u_t,\qquad u_t\sim(0,\Sigma).
+\end{equation}
+O estudo reproduzido utiliza quatro defasagens ($p=4$). O \textit{prior} de Minnesota exerce regularização sobre os coeficientes; seu parâmetro de aperto $\lambda$ controla, conforme a parametrização adotada no código, a intensidade dessa contração. A escolha de $\lambda$ não é neutra: ela pode alterar tanto o erro de previsão quanto a estabilidade dos ciclos e das decomposições de choque.
+
+Na representação VAR, a dependência dinâmica é multivariada: uma alteração na taxa de juros, por exemplo, pode estar associada a variações subsequentes da produção, do crédito e dos preços, sem que a equação reduzida estabeleça qual movimento é exógeno. A regularização bayesiana é especialmente importante quando se amplia a quantidade de variáveis e defasagens em relação ao número de observações. Ainda assim, reduzir a variância dos coeficientes por meio do prior introduz dependência dos resultados em relação às hipóteses anteriores à amostra. Por esse motivo, a seleção do prior deve ser discutida como parte da especificação econométrica, e não apenas como detalhe de implementação.
+
+A decomposição de Beveridge--Nelson interpreta a tendência como a parcela permanente implícita na previsão de longo prazo e o ciclo como o desvio transitório em relação a essa tendência. Essa definição é distinta de filtros puramente mecânicos: o componente transitório pode mudar quando se acrescentam variáveis ao vetor de informação, mesmo que a série de PIB utilizada permaneça igual. Uma alteração do hiato após incluir investimento ou termos de troca não constitui, por si só, evidência de uma transformação da economia; pode refletir nova informação incorporada ao sistema.
+
+\subsection{Identificação de choques financeiros}
+Resíduos reduzidos de um VAR podem estar contemporaneamente correlacionados, razão pela qual sua interpretação como choques estruturais depende de hipóteses adicionais. O trabalho acompanha as três famílias de identificação aplicadas por \BRW: decomposição de Cholesky, função de penalidade e restrições de sinal acrescidas de restrição narrativa.
+
+Na identificação recursiva por Cholesky, o ordenamento das variáveis determina quais respostas contemporâneas são permitidas. Na abordagem por função de penalidade, selecionam-se direções de choque em função de respostas desejadas. Já a identificação por restrições de sinal retém soluções compatíveis com hipóteses sobre a resposta das variáveis; a informação narrativa exige também compatibilidade com um episódio histórico determinado. Essas alternativas não são equivalentes e não devem ser tratadas como confirmação recíproca automática.
+
+No artigo original, o EBP é mais próximo de uma medida de preço do risco corporativo do que do volume total de financiamento. Substituí-lo por estoque de crédito brasileiro muda o fenômeno econômico observado. Usar o EMBI+ Risco-Brasil aproxima a natureza de \textit{spread} financeiro, mas desloca o conceito de risco corporativo para soberano. Nenhuma dessas escolhas preserva integralmente a identificação original.
+
+A distinção entre três objetos é decisiva para a comparação internacional: o \emph{ciclo financeiro} extraído da informação multivariada, o \emph{choque financeiro estrutural} identificado por restrições adicionais e a \emph{contribuição histórica} desse choque ao ciclo econômico. O primeiro descreve comovimentos; o segundo depende de hipóteses identificadoras; a terceira combina o choque com sua propagação dinâmica no modelo. Consequentemente, correlações entre séries, participações na decomposição informacional e contribuições causais de choques não são medidas substitutas umas das outras.
+
+\section{Dados e equivalência entre indicadores}
+\subsection{Estratégia de seleção}
+O levantamento original documenta 23 correspondências entre indicadores utilizados nos Estados Unidos e candidatos brasileiros. As classes empregadas são: \textit{direta}, quando a variável mede essencialmente o mesmo fenômeno; \textit{direta com tratamento}, quando precisa de deflação ou transformação; \textit{aproximada}, quando há diferença de conceito ou abrangência; \textit{construída}, quando depende de combinação de séries; e \textit{sem equivalente}, quando a pesquisa não encontrou substituto adequado. Fontes indicadas incluem IBGE/SIDRA, SGS do Banco Central, Ipeadata, CNI e séries de mercado.
+
+\begin{table}[htbp]\centering\caption{Correspondência sintética das 23 variáveis do estudo de referência}\label{tab:mapeamento}\scriptsize
+\begin{tabular}{@{}r p{5.65cm} p{7.2cm}@{}}\toprule
+N. & Indicador norte-americano & Indicador brasileiro proposto \\ \midrule
+1 & PIB real & PIB trimestral, índice de volume (IBGE)\\
+2 & Índice de preços ao consumidor & IPCA (IBGE)\\
+3 & Emprego & População ocupada não agrícola (PNAD Contínua)\\
+4 & Consumo privado real & Consumo das famílias (IBGE)\\
+5 & Produção industrial & PIM-PF (IBGE)\\
+6 & Utilização da capacidade & Utilização da capacidade instalada (CNI)\\
+7 & Desemprego & Taxa de desocupação (PNAD Contínua)\\
+8 & Início de construções residenciais & Sem equivalente direto definido\\
+9 & Preços ao produtor & IPP (IBGE)\\
+10 & Horas trabalhadas & Horas efetivamente trabalhadas (PNAD Contínua)\\
+11 & Produto real por hora & Produtividade do trabalho (construída)\\
+12 & Renda pessoal & Renda disponível bruta das famílias restrita\\
+13 & Investimento real & Formação Bruta de Capital Fixo (IBGE)\\
+14 & Juros básicos & Selic efetiva (BCB)\\
+15 & Título público de 10 anos & Sem equivalente definido no mapeamento original\\
+16 & M1 real & M1 deflacionado\\
+17 & M2 real & M2 deflacionado\\
+18 & Crédito ao setor não financeiro & Crédito total ao setor não financeiro (BCB)\\
+19 & S\&P 500 & Ibovespa\\
+20 & Preços reais da energia & Índice de preços de energia construído\\
+21 & VIX & Índice de volatilidade ou proxy histórica\\
+22 & Preços reais de imóveis & IVG-R deflacionado pelo IPCA\\
+23 & Excess Bond Premium & Sem equivalente direto; Crédito/EMBI como proxies de teste\\
+\bottomrule\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.97\linewidth}\footnotesize\textit{Fonte:} síntese do mapeamento registrado em \texttt{Documento TCC 2.tex}. A existência de um candidato não implica que ele tenha integrado o painel estimado nem equivalência metodológica integral.\end{minipage}
+\end{table}
+
+O exercício de mapeamento é mais abrangente que a base efetivamente modelada. Das 23 correspondências, 14 séries haviam sido coletadas na etapa documentada; o painel contínuo de estimação inicial utiliza 11 variáveis: PIB, consumo, IPCA, produção industrial, utilização da capacidade, Selic, M1, M2, crédito, Ibovespa e proxy de volatilidade. Taxa de desocupação, horas trabalhadas e produtividade têm início ou lacunas que limitam sua inclusão contínua, inclusive interrupções de coleta durante a pandemia. Portanto, não se afirma que a estimação brasileira contenha as 23 variáveis do sistema original.
+
+As correspondências da Tabela~\ref{tab:mapeamento} devem ser examinadas à luz da função econômica das séries e não apenas da proximidade dos nomes. PIB e consumo têm contrapartidas relativamente diretas, mas variáveis de trabalho podem divergir na cobertura setorial e nos critérios de mensuração. No bloco monetário, comparar M1 e M2 exige observar mudanças de definição e a necessidade de deflação; no financeiro, o preço de ativos e o estoque de financiamento respondem a mecanismos distintos. A lacuna referente ao EBP é especialmente relevante porque incide sobre a variável utilizada para caracterizar o choque, e não somente sobre um regressor de controle.
+
+A redução de 23 indicadores mapeados para 11 séries na estimação também produz uma assimetria de informação entre países. Mesmo utilizando o mesmo código, um BVAR com menos variáveis pode atribuir a um choque identificado movimentos que, em um sistema maior, seriam explicados por indicadores omitidos. Por isso, uma diferença Brasil--Estados Unidos não pode ser atribuída imediatamente a instituições ou à estrutura produtiva sem considerar a redução do painel como explicação alternativa.
+
+\subsection{Frequência, cobertura e transformações}
+O painel operacional brasileiro começa em 2003T1 e alcança 2025T4 nos testes documentados com crédito; a especificação com EMBI+ encerra-se em 2024T2, último trimestre completo disponível para essa série. O cruzamento com o hiato norte-americano é limitado ao intervalo comum de 2003T1 a 2020T1. Diferenças no fim da amostra precisam ser controladas em comparações de identificação.
+
+Foram confrontadas duas formas de converter séries mensais para trimestrais: média dos três meses e observação do último mês do trimestre. A escolha depende da natureza da variável: estoques observados em uma data não têm a mesma interpretação econômica de fluxos ou índices representativos do período. A análise de sensibilidade conserva ambas as versões para verificar como a decisão afeta os hiatos e as restrições de identificação. Séries em nível também exigem transformações adequadas, por exemplo taxas de variação logarítmica ou deflação quando o indicador nominal precisa ser expresso em termos reais.
+
+Uma primeira extração brasileira sem tratamento sazonal revelou oscilações potencialmente espúrias. Os testes posteriores empregaram ajuste sazonal preliminar por STL, preservando as séries oficiais já dessazonalizadas quando disponíveis, como na Formação Bruta de Capital Fixo. Um ajuste estatístico próprio não é intercambiável sem validação com a dessazonalização oficial; sua influência sobre a amplitude do hiato deve permanecer explícita.
+
+Há implicações práticas na agregação trimestral. Para variáveis de estoque e taxas de referência de fim de período, a observação do último mês pode representar melhor a posição no fechamento do trimestre; para índices, spreads e outras medidas cujo interesse está no comportamento médio, a média mensal pode ser informativa. Nenhuma regra vale indistintamente para todas as séries: é a definição estatística do indicador que deve orientar a escolha. O projeto compara duas versões globais para expor a sensibilidade dos resultados, mas uma especificação final deveria documentar a regra individual de agregação adotada para cada variável.
+
+O tratamento sazonal e a transformação de níveis também têm consequências para a interpretação dos choques. Um padrão recorrente não removido pode ser interpretado indevidamente pelo VAR como oscilação cíclica, enquanto a combinação de séries reais e nominais sem transformação consistente pode misturar variações de quantidade e de preço. A prioridade metodológica não deve ser maximizar a suavidade dos gráficos, mas preservar a interpretação econômica, a informação disponível em cada data e a reprodutibilidade de todas as decisões de pré-processamento.
+
+\section{Metodologia computacional}
+\subsection{Reprodução do modelo norte-americano}
+O código disponibilizado com o estudo original foi traduzido de MATLAB/Octave para Python. As rotinas documentadas incluem BVAR e decomposição de Beveridge--Nelson, respostas a impulsos, decomposição histórica e identificação financeira pelas três abordagens. As implementações foram avaliadas mediante confronto com tabelas e figuras do estudo original, não apenas pela ausência de erros de execução.
+
+Segundo os resultados registrados no arquivo de origem, a comparação da Tabela 1 produziu erros médios absolutos entre 0,002 e 0,003 nos painéis incondicional, Cholesky e função de penalidade; para o painel de restrições de sinal, a diferença relatada foi da ordem de 0,9 ponto percentual. O exercício de 2002T1 a 2005T4 reproduziu o sinal positivo da contribuição financeira e magnitude da ordem de 2 a 4 pontos percentuais. Esses números são relatados como resultados da validação documentada no projeto, não como auditoria independente de todo o código nesta edição.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.81\linewidth,height=5.2cm,keepaspectratio]{BN_Cycle_Real_GDP.png}
+\caption{Hiato do produto dos Estados Unidos estimado na reprodução computacional. \textit{Fonte:} gráficos do projeto.}\label{fig:eua}
+\end{figure}
+
+A avaliação de reprodução precisa considerar mais de um critério. Erros médios absolutos pequenos em tabelas indicam proximidade numérica das estatísticas reproduzidas, mas não garantem identidade das trajetórias de choques ou das bandas de incerteza: estas podem depender de sementes aleatórias, número de sorteios e detalhes da estimação posterior. A discrepância maior relatada para restrições de sinal é coerente com a necessidade de examinar aceitação de rotações e convenções de normalização. Portanto, a reprodução norte-americana constitui evidência de funcionamento dos componentes principais, sem dispensar testes adicionais de distribuição e robustez.
+
+\subsection{Adaptação do painel e das âncoras financeiras}
+No Brasil, a extração do hiato por Beveridge--Nelson pôde ser executada com as 11 variáveis centrais. A identificação financeira exigiu adaptação explícita: o código norte-americano incorporava a posição do EBP no ordenamento de Cholesky e nas restrições dos demais métodos, de modo que uma substituição nominal da série não seria suficiente.
+
+Foram confrontadas duas âncoras brasileiras. O \textit{Crédito} é uma variável de quantidade, com maior cobertura temporal; o \textit{EMBI+} é um diferencial de risco soberano, de natureza distinta do EBP, mas com dinâmica de preço de risco. A restrição narrativa associada ao aumento da tensão financeira em 2008T3--2008T4 foi testada em ambas as formas de conversão trimestral. Também se avaliou a inclusão de investimento, por meio da Formação Bruta de Capital Fixo, e termos de troca como variável informativa sobre a inserção externa brasileira.
+
+A análise foi organizada em checagens sucessivas: (a) comparação entre médias trimestrais e último mês; (b) cortes no início e no fim da amostra; (c) alteração do prior de Minnesota; (d) inclusão de variáveis adicionais; e (e) comparação entre métodos de choque. Em razão das diferenças conceituais, os resultados são apresentados como diagnósticos de sensibilidade, não como prova causal do papel dos mercados financeiros.
+
+A escolha da âncora interfere em dois estágios. Primeiro, ela altera a informação utilizada pelo BVAR para estimar o ciclo; segundo, condiciona a interpretação da inovação estrutural nomeada como financeira. Uma queda no estoque de crédito, por exemplo, pode refletir oferta bancária, demanda por empréstimos ou efeitos da própria desaceleração sobre novos contratos. Já o EMBI+ incorpora riscos soberanos, percepção internacional e movimentos de liquidez externa, podendo subir por motivos não originados no mercado de crédito privado doméstico. Ao atribuir a ambas as séries a mesma etiqueta de choque financeiro, corre-se o risco de comparar objetos econômicos distintos. A estratégia híbrida documentada no projeto atenua problemas operacionais específicos, mas não resolve essa diferença conceitual.
+
+A restrição narrativa sobre 2008 oferece um teste histórico útil porque impõe coerência de sinal em um episódio conhecido de tensão financeira. Seu sucesso, contudo, mede compatibilidade com a restrição imposta, não precisão causal da decomposição histórica. Taxas de aceitação mais elevadas não significam necessariamente que um modelo seja economicamente superior; elas podem indicar apenas que suas rotações satisfazem com mais frequência a geometria das restrições escolhidas.
+
+\subsection{Calibração temporal do prior}
+Uma calibração com dados de toda a amostra antes de avaliar previsões históricas introduz informação indisponível no momento da previsão. Para evitar esse problema, o projeto documentou um protocolo de janelas expansivas: em cada uma de 20 origens de previsão, entre 2015T1 e 2019T4, o painel foi reconstruído com informações apenas até aquela data, inclusive ajustando novamente componentes sazonais e quebras de média. A escolha de $\lambda$ foi então baseada em erros de previsão fora da amostra de um passo à frente.
+
+Esse procedimento separa duas perguntas distintas: qual parâmetro prevê melhor e qual fornece identificação mais estável. A coexistência de respostas diferentes constitui um resultado metodológico, não um erro a ocultar pela escolha discricionária de um único parâmetro.
+
+O protocolo de previsão em janelas expansivas também impede uma forma importante de contaminação: estimar previamente componentes sazonais com informações posteriores à data de origem. Mesmo uma dessazonalização aparentemente inocente pode incorporar dados futuros e favorecer artificialmente o desempenho preditivo. Entretanto, o menor erro de previsão não é condição suficiente para uma identificação estrutural correta, pois modelos que antecipam bem movimentos agregados podem atribuí-los a choques diferentes. A avaliação deve, assim, registrar conjuntamente erros fora da amostra, sensibilidade das contribuições e plausibilidade econômica das restrições.
+
+\section{Resultados e discussão}
+\subsection{Ciclo brasileiro e efeitos do tratamento dos dados}
+A aplicação exploratória do BVAR ao painel brasileiro permitiu extrair um hiato do produto, mas a representação sem ajuste sazonal sofre influência substancial do processamento das séries. Na versão inicial, observam-se quedas em 2008--2009 e em 2020, sendo a segunda visivelmente mais intensa. No conjunto ajustado sazonalmente, a amplitude do hiato se reduz e a pandemia passa a dominar a trajetória. Por isso, não se interpreta o gráfico bruto como cronologia definitiva das recessões brasileiras.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.79\linewidth,height=4.7cm,keepaspectratio]{BN_Cycle_PIB.png}
+\caption{Hiato brasileiro na especificação inicial sem ajuste sazonal; gráfico exploratório, não estimativa final validada. \textit{Fonte:} projeto.}\label{fig:br}
+\end{figure}
+
+A distinção entre intensidade do ciclo e confiabilidade da estimativa é fundamental. Uma série com amplitude elevada pode refletir efetivamente uma recessão profunda, mas também diferenças de escala, outliers e inconsistências de transformação. Da mesma forma, a redução da amplitude após ajuste sazonal não implica que o procedimento tenha recuperado uma medida verdadeira do ciclo. Para discriminar essas interpretações, seriam necessárias verificações com séries oficiais dessazonalizadas, testes de estabilidade das estimativas ao excluir observações extremas e comparação com indicadores independentes da atividade.
+
+\subsection{Crédito e EMBI+: alternativas não equivalentes}
+O experimento com EMBI+ apresentou resposta narrativa compatível com a elevação do risco em 2008T3--2008T4: a variação da âncora foi positiva nas duas conversões, em cerca de 1,90 ponto percentual na média trimestral e 0,97 no último mês. As taxas de aceitação relatadas ficaram próximas de 12\% e 17\%, respectivamente. Com Crédito, a condição narrativa não teve a mesma interpretação econômica, pois a variável não é um spread de risco e pode crescer durante um episódio de contração financeira.
+
+Essa vantagem do EMBI+ não se generalizou às demais medidas de estabilidade. Ao retirar o período anterior a 2008, as contribuições estimadas por Cholesky e função de penalidade com EMBI+ sofreram alterações relevantes, inclusive mudanças de sinal em correlações entre especificações em uma das conversões. Com Crédito, os métodos exibiram maior estabilidade ao corte inicial da amostra, embora persistisse a falta de equivalência conceitual com o EBP.
+
+\begin{table}[htbp]\centering\caption{Diagnósticos das especificações de âncora com $\lambda=0{,}05$}\label{tab:ancoras}\scriptsize
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Âncora e amostra & Conversão & Aceit. (\%) & r Chol. & r PF & r Sinal & corr. Chol./PF\\\midrule
+EMBI, até 2024T2 & média & 11,8 & 0,30 & 0,51 & 0,21 & 0,83\\
+Crédito, até 2024T2 & média & 16,7 & 0,29 & 0,60 & 0,11 & 0,71\\
+Crédito, até 2025T4 & média & 13,3 & 0,21 & 0,25 & 0,12 & 0,69\\
+EMBI, até 2024T2 & último mês & 16,7 & 0,28 & 0,37 & 0,18 & 0,90\\
+Crédito, até 2024T2 & último mês & 50,0 & 0,27 & 0,49 & 0,13 & 0,62\\
+Crédito, até 2025T4 & último mês & 50,0 & 0,20 & 0,14 & 0,13 & 0,43\\\bottomrule
+\end{tabular}
+\par\vspace{4pt}\begin{minipage}{.98\linewidth}\footnotesize\textit{Fonte:} tabela de comparação final de \texttt{Documento TCC 2.tex} e arquivo de resultados do projeto. r = razão entre o desvio-padrão da contribuição estimada e o desvio-padrão do hiato, não parcela explicada nem FEVD; PF = função de penalidade. Taxas da âncora Crédito exigem revisão da desigualdade narrativa (discutida no texto).\end{minipage}
+\end{table}
+
+Uma ressalva adicional decorre do próprio código de restrição narrativa: a desigualdade que exige contribuição superior à metade da variação da âncora foi implementada para um \emph{spread que sobe} em uma crise. Ao aplicá-la ao \emph{Crédito}, cuja variação é negativa na janela escolhida, a condição não expressa corretamente uma contribuição responsável por pelo menos metade da contração. Portanto, as taxas de aceitação divulgadas para Crédito na tabela são registros históricos de execução, mas \textbf{não validam essa identificação narrativa}. Por essa razão, os novos testes de sinal e narrativa abaixo utilizam exclusivamente o EMBI+ como âncora.
+
+A decisão exploratória descrita no projeto foi híbrida: Crédito para Cholesky e função de penalidade; EMBI+ para restrições de sinal com informação narrativa. Tal arranjo é uma solução operacional orientada pela robustez observada de cada método, não uma especificação única que valide a identificação estrutural em conjunto. Comparar contribuições obtidas com proxies e janelas diferentes exige cuidado adicional.
+
+Na Tabela~\ref{tab:ancoras}, o desvio-padrão das contribuições resume dispersão temporal ou entre trajetórias segundo os relatórios do projeto, mas não é um intervalo de credibilidade para o efeito de um choque. A correlação entre Cholesky e função de penalidade indica semelhança de formato das contribuições estimadas; não mede sua exatidão. A comparação mais defensável mantém a janela fixa de 2003T1--2024T2 para isolar diferenças de âncora. A extensão do painel de Crédito até 2025T4 acrescenta observações e, portanto, não deve ser lida como mudança causada exclusivamente pela proxy.
+
+Na conversão por médias, por exemplo, as taxas de aceitação registradas para EMBI+ e Crédito truncado são 11,8\% e 16,7\%, enquanto a correlação entre Cholesky e função de penalidade alcança 0,83 e 0,71, respectivamente. No último mês, a aceitação aumenta a 50\% com Crédito, mas a correlação entre métodos diminui para 0,62. Esses diagnósticos mostram que melhorar a aderência a uma restrição não garante aproximar métodos de identificação distintos. A interpretação adequada é de compromisso entre critérios, não de ordenação inequívoca das âncoras.
+
+\subsection{Ensaios com variáveis adicionais e calibração}
+O teste de termos de troca foi motivado pela possibilidade de a trajetória do spread soberano capturar mudanças de risco externo relacionadas ao ciclo de commodities. A correlação em nível entre termos de troca e EMBI+ foi registrada em $-0{,}61$ na amostra completa e $-0{,}67$ em 2003--2008. Contudo, incluir termos de troca como variável de controle não modificou substancialmente as contribuições estimadas: as correlações entre resultados com e sem essa variável ficaram entre 0,99 e 1,00. Logo, a inclusão simples não corrigiu a sensibilidade ao recorte inicial da amostra.
+
+A Formação Bruta de Capital Fixo foi introduzida para viabilizar a restrição de investimento do modelo original. O projeto registrou correlações de 0,965 a 0,998 entre contribuições com e sem a restrição no método de sinais, e redução da taxa de aceitação das rotações. Isso sugere que a restrição opera no processo de seleção das soluções admissíveis, sem produzir mudança grande nas contribuições médias dos testes realizados.
+
+A calibração sem vazamento temporal identificou valores de $\lambda$ entre 0,3 e 0,5 como mais favoráveis \emph{ao critério de variância} nas quatro combinações examinadas, com redução documentada entre 22,9\% e 31,9\% relativamente ao valor 0,05. Pelo critério distinto de \emph{RMSE}, o painel de 13 variáveis com médias trimestrais favoreceu $\lambda=0{,}01$; por isso não é correto afirmar que um único intervalo de parâmetros domina todas as métricas. Entretanto, os valores próximos de 0,05--0,10 foram mais compatíveis com a estabilidade de identificação em alguns exercícios. Portanto, os resultados reportados com $\lambda=0{,}05$ devem ser entendidos como análise controlada de sensibilidade, e não como escolha simultaneamente ótima para previsão e para identificação estrutural.
+
+A correlação negativa entre termos de troca e EMBI+ é compatível com episódios nos quais condições externas favoráveis coincidem com menor percepção de risco soberano; porém, a medida em níveis não identifica causalidade nem exclui a influência de tendências comuns e fatores globais. O resultado praticamente inalterado após introduzir termos de troca indica apenas que esse controle isolado não modificou substancialmente as séries de contribuição na especificação testada. Não permite concluir que choques de commodities sejam irrelevantes para os ciclos brasileiros.
+
+De modo semelhante, a elevada correlação entre trajetórias de contribuição com e sem a restrição adicional de investimento sugere que a restrição não deslocou muito a estimativa central. Sua redução na taxa de aceitação pode, entretanto, revelar uma região menor de rotações admissíveis e maior dependência das hipóteses de sinal. No caso da calibração, o ganho preditivo relativo a $\lambda=0{,}05$ justifica examinar especificações menos contraídas, mas a decisão sobre uma estimação destinada a decomposições históricas deve incluir o comportamento das respostas a impulsos e a estabilidade das contribuições, e não só a previsão.
+
+\subsection{Comparação entre os ciclos do Brasil e dos Estados Unidos}
+A correlação entre os hiatos foi calculada com o painel brasileiro de 11 variáveis e a réplica norte-americana na janela comum 2003T1--2020T1. O coeficiente contemporâneo foi $+0{,}07$ na conversão por média e $+0{,}14$ no último mês do trimestre. Ao permitir deslocamentos de até quatro trimestres, as maiores correlações encontradas foram $+0{,}14$ e $+0{,}25$, respectivamente, com os Estados Unidos adiantados em um trimestre. Magnitudes tão pequenas não sustentam, isoladamente, uma relação estável de precedência.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.82\linewidth,height=5.1cm,keepaspectratio]{hiatos_br_eua_medias_trimestrais.png}
+\caption{Hiatos estimados do Brasil e dos Estados Unidos, 2003T1--2020T1, conversão por médias trimestrais. \textit{Fonte:} projeto.}\label{fig:comp}
+\end{figure}
+
+As correlações móveis em janelas de 8 e 12 trimestres oscilaram aproximadamente entre $-0{,}6$ e $+0{,}85$. Os resultados documentados indicam maior sincronização na recuperação de 2009--2011 e sinal negativo em parte da janela que inclui a pandemia. Janelas curtas respondem fortemente a observações individuais, e diferenças de calendário dos choques podem produzir inversões aparentes. Esses movimentos não constituem, por si, evidência de desacoplamento estrutural entre economias.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.82\linewidth,height=5.05cm,keepaspectratio]{rolling_corr_medias_trimestrais.png}
+\caption{Correlação móvel dos hiatos Brasil--Estados Unidos em janelas de 8 e 12 trimestres. \textit{Fonte:} projeto.}\label{fig:rolling}
+\end{figure}
+
+Cabe observar que a comparação internacional empregou o painel de 11 variáveis e uma calibração anterior ao protocolo de previsão sem vazamento. Além disso, não foi confrontada com medida externa de datação ou sincronização dos ciclos. Ela deve ser lida como evidência descritiva condicionada ao modelo, não como medida incontroversa de convergência econômica.
+
+A leitura dos coeficientes de correlação exige atenção à amostra e à definição de defasagem. A melhora de 0,07 para 0,14 ao trocar a regra de agregação trimestral demonstra que uma decisão anterior à estimação altera o grau medido de comovimento internacional. Já o pico de 0,25 com uma defasagem não identifica, por si, transmissão dos Estados Unidos para o Brasil: choques globais compartilhados, diferenças de persistência e deslocamentos na medição também podem gerar correlação defasada. Para investigar transmissão seria necessário um desenho com hipóteses explícitas de exogeneidade e intervalos de incerteza para efeitos dinâmicos.
+
+As janelas móveis de 8 ou 12 trimestres contêm apenas dois ou três anos de dados; por isso, coeficientes extremos são esperados quando poucos eventos dominam a covariação. Tais estimativas ajudam a localizar períodos de comovimento, mas não devem ser convertidas em afirmações categóricas de sincronização ou desacoplamento. O resultado descritivo mais sólido é a instabilidade da associação medida pelo painel utilizado.
+
+\section{Limitações e implicações metodológicas}
+Três limites restringem a inferência. Primeiro, a passagem de 23 indicadores no estudo norte-americano para 11 séries centrais no painel brasileiro altera o conjunto de informação; o mapeamento de indicadores não equivale à reprodução integral da amostra. Segundo, a ausência de EBP comparável impede transportar sem mudanças a identificação financeira: Crédito e EMBI+ representam dimensões distintas de financiamento e risco. Terceiro, séries com tratamentos, datas de início e frequências diferentes introduzem sensibilidade aos procedimentos de agregação, dessazonalização e transformação.
+
+Há ainda uma tensão entre estabilidade das decomposições e desempenho preditivo do prior. Ela exige examinar se conclusões substantivas persistem em uma grade pré-especificada de parâmetros e, idealmente, com validação externa. O próprio comportamento da correlação Brasil--EUA varia no tempo, razão pela qual coeficientes para a amostra inteira não capturam todas as mudanças de regime.
+
+Como prioridades para continuidade, destacam-se a revisão documentada das proxies financeiras, a aplicação de ajustes sazonais oficiais sempre que possível, a ampliação justificada do painel quando houver séries consistentes e o teste com medidas externas de ciclo econômico. Essas tarefas são recomendações metodológicas; não foram tratadas neste texto como resultados já obtidos.
+
+
+Uma limitação adicional decorre da interpretação de exercícios contrafactuais em países diferentes. O artigo americano utiliza um conjunto de indicadores e uma medida de prêmio de risco cuja história e abrangência não se repetem automaticamente na base brasileira. Além disso, a janela brasileira de 2003 em diante exclui parte das observações históricas presentes no estudo original. A reprodução estrita de um mesmo episódio exige controlar simultaneamente datas, variáveis, horizonte de resposta, normalização dos choques e identificação; caso contrário, diferenças numéricas podem ser produzidas pela metodologia, não pela economia.
+
+Isso afeta também a generalização dos resultados. Mesmo que o hiato brasileiro tenha fases visualmente coincidentes com o norte-americano, a composição dos determinantes pode variar com a política monetária, a exposição ao câmbio, a atuação de bancos públicos e o papel de choques externos. Essas são hipóteses economicamente plausíveis para estudos subsequentes, não mecanismos demonstrados pelas estimativas presentes. O tratamento crítico consiste em explicitar quais afirmações são extraídas dos gráficos e tabelas e quais dependeriam de novos testes estruturais.
+
+\section{Comparação das conclusões para Estados Unidos e Brasil}
+\label{sec:replicabilidade}
+A questão central da adaptação não é apenas obter séries de hiato comparáveis, mas verificar se as relações entre condições financeiras e atividade real documentadas por \BRW{} também são sustentadas pelos resultados brasileiros. Para essa avaliação, distinguem-se três níveis de evidência: (i) reprodução do procedimento econométrico; (ii) semelhança descritiva entre ciclos; e (iii) replicação de mecanismos estruturais de transmissão dos choques. O êxito no primeiro nível não implica automaticamente os demais.
+
+\subsection{Participação dos fatores financeiros no ciclo econômico}
+Para os Estados Unidos, \BRW{} identificam uma contribuição relativamente modesta dos fatores financeiros antes dos anos 2000 e mais expressiva após esse período. O artigo atribui às condições financeiras frouxas parte da expansão anterior à Grande Recessão e estima que os choques financeiros identificados acrescentaram aproximadamente 2 a 4 pontos percentuais à \emph{variação do hiato} entre 2002T1 e 2005T4. Os autores observam contribuição positiva desses choques antes de 2008 e negativa durante a Grande Recessão. Esses resultados combinam decomposições informacionais e exercícios de identificação estrutural, que não devem ser interpretados como a mesma medida.
+
+No Brasil, os exercícios com Cholesky, função de penalidade e restrições de sinal permitem construir trajetórias de contribuição financeira para o hiato. Entretanto, as amplitudes variam com a proxy utilizada (Crédito ou EMBI+), a forma de agregação trimestral, o corte amostral e o parâmetro $\lambda$. Em particular, a maior adequação narrativa do EMBI+ ao episódio de 2008 não elimina sua instabilidade em outros testes. Assim, os resultados brasileiros apontam para a \emph{possibilidade} de participação de fatores financeiros nas oscilações da atividade, mas não confirmam uma contribuição positiva antes de 2008 com a mesma robustez ou magnitude estimada no artigo norte-americano. Não seria metodologicamente válido transportar ao Brasil o intervalo de 2--4 pontos percentuais obtido para os Estados Unidos.
+
+\subsection{Relação entre crédito e atividade e sincronização internacional}
+Um segundo resultado de \BRW{} é que a correlação incondicional entre o ciclo de crédito e o hiato do produto nos Estados Unidos é positiva: os autores reportam correlação contemporânea de $0{,}32$, contra aproximadamente $0{,}01$ entre o ciclo de crédito defasado e o hiato corrente. Mesmo quando um choque financeiro estrutural específico produz uma associação negativa para determinadas defasagens, isso não autoriza concluir que expansões de crédito, em geral, antecedam contrações da atividade. A distinção entre \emph{correlação incondicional} e \emph{efeito de choque identificado} é essencial.
+
+A auditoria adicional permitiu calcular o par estatístico correspondente dentro do Brasil, usando o mesmo procedimento de correlação incondicional \emph{implícita no BVAR} e uma janela de 2003T1 a 2020T1 (69 observações). As estimativas variam com o \emph{prior} e o tratamento das séries, como explicita a Tabela~\ref{tab:correlacoes-br}. Os coeficientes anteriores de $0{,}07$ e $0{,}14$ continuam medindo \emph{outra relação}: a correlação entre os hiatos do Brasil e dos Estados Unidos. Portanto, não devem ser cotejados numericamente com o coeficiente americano de $0{,}32$ entre crédito e produto.
+
+\begin{table}[htbp]\centering
+\caption{Brasil: correlação incondicional entre ciclo de crédito e hiato do PIB (2003T1--2020T1)}\label{tab:correlacoes-br}
+\begin{tabular}{@{}crrr@{}}\toprule
+Conversão & $\lambda=0{,}05$ & $\lambda=0{,}30$ & $\lambda=0{,}50$\\\midrule
+Média dos três meses & $-0{,}020$ & $+0{,}252$ & $+0{,}569$\\
+Último mês do trimestre & $+0{,}126$ & $+0{,}050$ & $+0{,}182$\\\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.96\linewidth}\scriptsize\textit{Fonte:} novos recálculos da auditoria com painel brasileiro dessazonalizado de 11 variáveis, quatro defasagens e ajustes de quebra por amostra. Valores pontuais, sem intervalos posteriores.\end{minipage}
+\end{table}
+
+Os sinais positivos observados em parte das configurações são compatíveis \emph{descritivamente} com o achado americano, mas a variação de $-0{,}020$ a $+0{,}569$ impede declarar a associação replicada com robustez. Tampouco uma correlação negativa isolada demonstra que o mecanismo de transmissão seja estruturalmente oposto: não se identificam causalidade nem significância estatística desses contrastes. 
+
+\begin{table}[htbp]\centering
+\caption{Resultados do artigo original e situação da replicação brasileira}\label{tab:replicabilidade}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}p{3.25cm}p{5.4cm}p{6.6cm}@{}}\toprule
+Questão & Estados Unidos: Berger, Richter e Wong (2022) & Brasil: evidência disponível no projeto\\\midrule
+Importância financeira & Papel mais expressivo após 2000; participação na expansão anterior a 2008. & Contribuições estimáveis, mas sensíveis à âncora, à amostra e ao tratamento; não há confirmação robusta da mesma evolução histórica.\\
+Efeito de choques & Contribuição estimada de 2--4 p.p. à variação do hiato em 2002T1--2005T4. & Contrafactuais pontuais calculados para 2003T1--2005T4, com intervalos posteriores condicionais brasileiros, porém sem inferência conjunta e com alta sensibilidade à especificação.\\
+Crédito e atividade & Correlação contemporânea incondicional positiva ($0{,}32$); crédito defasado e hiato: $0{,}01$. & Novo cálculo brasileiro varia entre $-0{,}020$ e $+0{,}569$ na grade auditada; associação instável, sem equivalência estrutural demonstrada.\\
+Movimento dos ciclos nacionais & Estimativas do hiato e ciclo financeiro norte-americanos no modelo original. & Correlação entre hiatos Brasil--EUA de $0{,}07$ (médias) ou $0{,}14$ (último mês), com variação ao longo do tempo.\\\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.98\linewidth}\scriptsize\textit{Fonte:} Berger, Richter e Wong (2022) e resultados documentados do projeto. p.p. = pontos percentuais. As linhas comparam perguntas econômicas distintas e não implicam equivalência de amostras ou identificação.\end{minipage}
+\end{table}
+
+O confronto evidencia ainda uma assimetria entre métricas \emph{dentro} de cada país e métricas \emph{entre} países. A correlação de 0,32 divulgada no artigo norte-americano relaciona crédito e hiato dos Estados Unidos; os valores 0,07 e 0,14 relacionam hiato brasileiro e hiato americano. Já a Tabela~\ref{tab:correlacoes-br} contém a estimativa \emph{dentro} do Brasil. Mesmo com a correção do objeto comparado, falta inferência para a diferença entre países que respeite a autocorrelação, a incerteza dos parâmetros e as mudanças no conjunto de variáveis.
+
+Também é inadequado equiparar uma decomposição histórica pontual a uma afirmação geral de que o crédito explica recessões. A contribuição estimada dos choques é condicional à ordenação, às restrições, ao período e à normalização. Os exercícios a seguir constituem um primeiro contrafactual pontual; a comparação definitiva ainda exige identificação narrativa com incerteza conjunta, validação independente do código e testes adicionais da âncora.
+
+\subsection{Contrafactuais em janelas temporais harmonizadas}
+Para aproximar o exercício da Figura 7 de \BRW{}, foi calculada a diferença entre a contribuição histórica do choque financeiro ao hiato no início e no fim de cada janela, isto é, $\Delta c^{F}=c^{F}_{t_1}-c^{F}_{t_0}$. O exercício americano original utiliza 2002T1--2005T4, mas o painel brasileiro começa em 2003T1. Por isso, foram \emph{recalculados} os resultados americanos de Cholesky e função de penalidade para 2003T1--2005T4, preservando-se o modelo americano completo em sua amostra de estimação. No Brasil, o BVAR contém 12 séries (incluindo EMBI+), amostra 2003T1--2024T2 e $\lambda=0{,}05$, mantido como valor de referência do conjunto anterior de testes para isolar diferenças na agregação; não foi escolhido para reproduzir a magnitude americana. As datas de \emph{avaliação} são iguais; variáveis, priors estimados e amostras de estimação, não.
+
+\begin{table}[htbp]\centering
+\caption{Mudança da contribuição financeira ao hiato (pontos percentuais; estimativas pontuais)}\label{tab:contrafactual-comparado}
+\setlength{\tabcolsep}{5pt}\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{2003T1--2005T4} & \multicolumn{2}{c}{2008T2--2009T1}\\
+Especificação & Cholesky & Penalidade & Cholesky & Penalidade\\\midrule
+EUA, reprodução em Python & $+1{,}60$ & $+2{,}67$ & $-0{,}76$ & $-1{,}39$\\
+Brasil, EMBI+, média trimestral & $+0{,}03$ & $+0{,}51$ & $-0{,}16$ & $-0{,}34$\\
+Brasil, EMBI+, último mês & $-0{,}23$ & $-0{,}11$ & $-0{,}10$ & $-0{,}22$\\\bottomrule
+\end{tabular}
+\par\vspace{3pt}\begin{minipage}{.98\linewidth}\scriptsize\textit{Fonte:} recálculos do projeto com os códigos traduzidos. EUA: $\lambda\approx0{,}0639$ e 23 séries; Brasil: $\lambda=0{,}05$ e 12 séries. A tabela traz mudanças das contribuições ao hiato, não frações da variação total nem intervalos de credibilidade.\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth,height=6.3cm,keepaspectratio]{comparacao_contrafactuais_br_eua.png}
+\caption{Contrafactuais pontuais em dois episódios, com janelas de avaliação coincidentes, mas modelos nacionais distintos. \textit{Fonte:} novos cálculos.}\label{fig:contra-comparacao}
+\end{figure}
+
+No início dos anos 2000, a réplica americana apresenta contribuições positivas nos dois métodos, enquanto o Brasil apresenta contribuição pequena e positiva pela média trimestral, mas negativa quando se emprega o último mês. Na crise global, os sinais negativos aparecem em ambas as economias e nas duas agregações brasileiras, embora as magnitudes sejam distintas. Essa coincidência de direção é compatível com um papel das condições financeiras no episódio de 2008--2009, mas pode refletir tanto a identificação utilizada quanto choques globais comuns; não isola transmissão causal entre países.
+
+Na âncora EMBI+ e com 1.000 rotações aceitas sob restrições de sinal e narrativa, a variação \emph{média entre rotações} para 2003T1--2005T4 foi de $+0{,}16$ p.p. (média trimestral) e $-0{,}09$ p.p. (último mês). Os quantis de 16\% e 84\% foram, respectivamente, $[-0{,}03; +0{,}35]$ e $[-0{,}27; +0{,}09]$ p.p. Já em 2008T2--2009T1, as médias foram $-0{,}49$ e $-0{,}35$ p.p. Esses quantis caracterizam \emph{dispersão entre rotações admissíveis com parâmetros fixos}; não são intervalos de credibilidade posteriores completos e não devem ser equiparados às bandas da Figura 7 americana.
+
+\subsection{Robustez ao \emph{prior} e limitações da identificação}
+A identificação brasileira não se mostra estável ao variar $\lambda$. Mantendo EMBI+ e a janela de avaliação 2003T1--2005T4, a passagem de $\lambda=0{,}05$ para $0{,}30$ altera a contribuição por Cholesky de $+0{,}03$ para $+2{,}84$ p.p. nas médias trimestrais e de $-0{,}23$ para $+3{,}57$ p.p. no último mês. Para função de penalidade, as mudanças são de $+0{,}51$ para $+3{,}95$ p.p. e de $-0{,}11$ para $+2{,}59$ p.p., respectivamente. A proximidade eventual com os números americanos resulta da alteração do \emph{prior} e não demonstra, por si, maior adequação econômica: escolher parâmetros por semelhança com a conclusão pretendida introduziria viés de seleção.
+
+O ramo narrativo que toma \emph{Crédito} como âncora requer correção e revalidação da desigualdade associada à variação negativa da quantidade de crédito, como discutido anteriormente. Por isso, não é utilizado como evidência de robustez estrutural nesta comparação. A reprodução americana também precisa de validação numérica adicional: para a janela publicada de 2002T1--2005T4, a implementação atual produz $+1{,}69$ p.p. por Cholesky e $+2{,}60$ por função de penalidade na moda, ao passo que o artigo resume contribuições da ordem de 2--4 p.p. nos estimadores por ele destacados. A divergência deve ser examinada antes de tratar as duas implementações como exatamente coincidentes.
+
+
+\subsection{Incerteza posterior dos contrafactuais brasileiros}
+Para verificar a precisão das diferenças pontuais, foi realizado um exercício complementar com 1.000 sorteios dos coeficientes reduzidos e da matriz de covariância para cada regra de agregação do painel brasileiro de 12 variáveis, mantendo-se quatro defasagens, EMBI+ como âncora e $\lambda=0{,}05$. Interpretou-se o sistema de observações \emph{dummy} empregado no código como uma especificação conjugada Normal--Wishart inversa: condicionalmente aos dados ampliados, sorteou-se $\Sigma$ de uma Wishart inversa com 98 graus de liberdade e, em seguida, os coeficientes do VAR de uma matriz normal condicional a $\Sigma$. A cada sorteio recalcularam-se o ciclo Beveridge--Nelson e as contribuições históricas por Cholesky e função de penalidade. O procedimento reproduziu os contrafactuais pontuais do algoritmo original com discrepâncias máximas inferiores a $10^{-14}$.
+
+\begin{table}[htbp]\centering
+\caption{Posterior condicional da mudança da contribuição financeira no Brasil (p.p.)}\label{tab:posterior-br}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Janela & Agregação e método & Mediana & Intervalo 95\% & $P(\Delta c^F>0)$ \\\midrule
+2003T1--2005T4
+ & Média, Cholesky & $+0{,}04$ & $[-0{,}82; +0{,}86]$ & 53,6\% \\
+ & Média, penalidade & $+0{,}48$ & $[-1{,}85; +2{,}57]$ & 66,6\% \\
+ & Último mês, Cholesky & $-0{,}24$ & $[-1{,}61; +1{,}04]$ & 36,0\% \\
+ & Último mês, penalidade & $-0{,}21$ & $[-2{,}48; +1{,}71]$ & 40,8\% \\\midrule
+2008T2--2009T1
+ & Média, Cholesky & $-0{,}14$ & $[-0{,}72; +0{,}33]$ & 23,6\% \\
+ & Média, penalidade & $-0{,}33$ & $[-1{,}15; +0{,}56]$ & 21,4\% \\
+ & Último mês, Cholesky & $-0{,}08$ & $[-0{,}57; +0{,}42]$ & 34,9\% \\
+ & Último mês, penalidade & $-0{,}19$ & $[-0{,}96; +0{,}79]$ & 33,6\% \\\bottomrule
+\end{tabular}
+\par\vspace{2pt}\begin{minipage}{.99\linewidth}\scriptsize\textit{Fonte:} novas simulações condicionais sobre os dados do projeto; 1.000 sorteios por agregação. O método de penalidade descartou duas soluções que não atenderam às restrições em cada agregação ($n=998$). As probabilidades são frequências posteriores \emph{condicionais} à especificação adotada; não são probabilidades de replicabilidade entre países.\end{minipage}
+\end{table}
+
+Os intervalos centrais de 95\% abrangem zero em todas as oito combinações, apesar de as medianas da crise serem negativas. Assim, a coincidência dos sinais pontuais observada no episódio de 2008--2009 não equivale a uma contribuição financeira negativa estimada com elevada precisão. O exercício incorpora incerteza dos parâmetros reduzidos do BVAR, \emph{mas não} a distribuição de rotações da identificação narrativa, a escolha de proxy financeira, o parâmetro $\lambda$, a composição do painel ou um procedimento conjunto de inferência Brasil--EUA. Além disso, a forma conjugada foi reconstruída a partir das observações \emph{dummy} do código, sem demonstrar identidade com a distribuição posterior efetivamente adotada pelos autores no artigo original. Portanto, os intervalos são uma verificação adicional de robustez interna, não uma réplica integral das bandas da Figura 7.
+
+A verificação adicional do código narrativo confirma a necessidade de correção quando a âncora é Crédito: sua mudança calculada entre 2008T3 e 2008T4 é negativa nas duas agregações, de modo que a desigualdade original para um \emph{spread} crescente pode aceitar inclusive contribuições nulas. Uma variante experimental baseada na direção da mudança corrigiu esse teste lógico; em piloto de 30 rotações, modificou as soluções aceitas com Crédito, mas preservou as obtidas com EMBI+. Essa constatação valida a direção da desigualdade, \emph{não} a identificação estrutural completa com Crédito, que continua fora das conclusões empíricas deste estudo.
+
+\subsection{Síntese sobre a replicabilidade das conclusões}
+A evidência permite afirmar que a \emph{metodologia computacional} de estimação conjunta e decomposição financeira é transferível ao contexto brasileiro, sujeito a escolhas de dados e calibração. Não permite, porém, sustentar que a influência das condições financeiras sobre os ciclos brasileiros seja igual à observada nos Estados Unidos. A divergência pode resultar tanto de diferenças econômicas efetivas quanto da informação mais restrita do painel brasileiro e da substituição do EBP por variáveis de natureza distinta. A baixa correlação entre hiatos dos dois países reforça a necessidade de análises específicas, sem constituir prova de mecanismos financeiros diferentes.
+
+A hipótese de replicabilidade substantiva permanece, portanto, \emph{em aberto}, agora com contrafactuais pontuais, intervalos posteriores condicionais para o Brasil e correlações internas auditadas. Para testá-la adequadamente, são necessários, além das correlações e contrafactuais pontuais já produzidos: (i) testes de diferença entre medidas de correlação sob autocorrelação; (ii) decomposições históricas com incerteza conjunta de parâmetros, rotações e especificações; e (iii) validação dos esquemas narrativos e contrafactuais diante de proxies financeiras alternativas e escolha prévia do \emph{prior}. Esses testes distinguiriam uma semelhança aparente de trajetórias de uma correspondência efetiva nos canais de transmissão.
+
+\section{Conclusão}
+O trabalho demonstrou a viabilidade de traduzir e aplicar as rotinas centrais do modelo de \BRW{} em um ambiente Python, preservando um caminho verificável entre a replicação dos resultados norte-americanos e a adaptação do painel brasileiro. A organização dos indicadores também explicitou quais correspondências são diretas, exigem tratamento, são apenas aproximações ou permanecem sem equivalente conhecido.
+
+Na economia brasileira, foi possível estimar um hiato preliminar e executar comparações de identificação financeira, mas os resultados permanecem sensíveis à âncora utilizada, ao período amostral, à agregação trimestral, à dessazonalização e à calibração do prior. A alternativa híbrida entre Crédito e EMBI+ é uma opção experimental motivada por propriedades diferentes das abordagens de identificação; não resolve a ausência de uma medida equivalente ao EBP.
+
+A comparação entre os hiatos estimados do Brasil e dos Estados Unidos indica correlação contemporânea baixa no intervalo comum e forte variação nas janelas móveis. A confrontação direta com as conclusões de Berger, Richter e Wong (2022) mostra que a replicação computacional é viável, mas a replicação substantiva do papel dos fatores financeiros permanece em aberto: faltam estimativas brasileiras estruturalmente comparáveis e suficientemente robustas. O estudo, portanto, não confirma sincronização estável nem estabelece uma contribuição causal definitiva dos choques financeiros no Brasil. Os novos contrafactuais de 2003T1--2005T4 e 2008T2--2009T1 indicam coincidências parciais de sinal na crise, mas ampla sensibilidade da expansão inicial à agregação e ao \emph{prior}. Os intervalos posteriores condicionais brasileiros incluem zero em todas as especificações avaliadas; portanto, não demonstram replicabilidade quantitativa dos canais identificados no estudo norte-americano. Seu resultado principal é delimitar o que pode ser reproduzido computacionalmente e o que depende de escolhas econômicas e estatísticas específicas do país, oferecendo uma base transparente para aprimoramentos posteriores.
+
+Como produto acadêmico, a principal contribuição consiste em tornar auditável o caminho entre o artigo original, as escolhas de dados e as estimativas preliminares. O prosseguimento prioritário não é ampliar indiscriminadamente o número de gráficos, mas produzir indicadores verdadeiramente comparáveis dentro de cada país e submeter as conclusões a testes de sensibilidade previamente especificados. Com isso, uma futura confirmação ou rejeição da replicabilidade poderá se apoiar em diferenças mensuradas nos mecanismos econômicos, e não nas particularidades do tratamento estatístico.
+
+\addcontentsline{toc}{section}{Referências}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{berger2022} BERGER, Tino; RICHTER, Julia; WONG, Benjamin. \textit{A unified approach for jointly estimating the business and financial cycle, and the role of financial factors}. \textit{Journal of Economic Dynamics \& Control}, v. 136, artigo 104315, 2022. DOI: \url{https://doi.org/10.1016/j.jedc.2022.104315}.
+\bibitem{bcb} BANCO CENTRAL DO BRASIL. \textit{Sistema Gerenciador de Séries Temporais (SGS)}. Base de dados pública. \url{https://www.bcb.gov.br/}.
+\bibitem{ibge} INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. \textit{SIDRA e Contas Nacionais Trimestrais}. Bases de dados públicas. \url{https://sidra.ibge.gov.br/}.
+\bibitem{ipea} INSTITUTO DE PESQUISA ECONÔMICA APLICADA. \textit{Ipeadata}. Base de dados pública. \url{http://www.ipeadata.gov.br/}.
+\bibitem{fred} FEDERAL RESERVE BANK OF ST. LOUIS. \textit{Federal Reserve Economic Data (FRED)}. Base de dados pública. \url{https://fred.stlouisfed.org/}.
+\bibitem{cni} CONFEDERAÇÃO NACIONAL DA INDÚSTRIA. \textit{Indicadores industriais: utilização da capacidade instalada}. Portal de indicadores. \url{https://www.portaldaindustria.com.br/cni/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+medias_trimestrais defasagem -4: corr=-0.4397 n=65
+medias_trimestrais defasagem -3: corr=-0.3583 n=66
+medias_trimestrais defasagem -2: corr=-0.2306 n=67
+medias_trimestrais defasagem -1: corr=-0.0751 n=68
+medias_trimestrais defasagem +0: corr=+0.0649 n=69
+medias_trimestrais defasagem +1: corr=+0.1355 n=68
+medias_trimestrais defasagem +2: corr=+0.0806 n=67
+medias_trimestrais defasagem +3: corr=-0.0312 n=66
+medias_trimestrais defasagem +4: corr=-0.1436 n=65
+medias_trimestrais movel 8: min=-0.608 (2012Q4) max=+0.861 (2011Q2) 2009T2-2011T4: +0.555 a +0.861; 2020T1: [-0.516]
+medias_trimestrais movel 12: min=-0.540 (2007Q2) max=+0.837 (2011Q2) 2009T2-2011T4: +0.380 a +0.837; 2020T1: [-0.055]
+ultimo_mes_trimestre defasagem -4: corr=-0.3532 n=65
+ultimo_mes_trimestre defasagem -3: corr=-0.3129 n=66
+ultimo_mes_trimestre defasagem -2: corr=-0.1992 n=67
+ultimo_mes_trimestre defasagem -1: corr=-0.0388 n=68
+ultimo_mes_trimestre defasagem +0: corr=+0.1413 n=69
+ultimo_mes_trimestre defasagem +1: corr=+0.2515 n=68
+ultimo_mes_trimestre defasagem +2: corr=+0.2080 n=67
+ultimo_mes_trimestre defasagem +3: corr=+0.1160 n=66
+ultimo_mes_trimestre defasagem +4: corr=+0.0053 n=65
+ultimo_mes_trimestre movel 8: min=-0.815 (2017Q4) max=+0.895 (2010Q2) 2009T2-2011T4: +0.416 a +0.895; 2020T1: [-0.617]
+ultimo_mes_trimestre movel 12: min=-0.447 (2018Q1) max=+0.864 (2011Q2) 2009T2-2011T4: +0.285 a +0.864; 2020T1: [-0.233]

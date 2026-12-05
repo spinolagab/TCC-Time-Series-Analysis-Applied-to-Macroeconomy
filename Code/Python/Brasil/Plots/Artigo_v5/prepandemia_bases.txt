@@ -1,0 +1,52 @@
+medias_trimestrais: lambda otimo comp11=0.226, comp12=0.239, pre11=0.233, pre12=0.247, pro11=0.237, pro12=0.229
+ultimo_mes_trimestre: lambda otimo comp11=0.222, comp12=0.236, pre11=0.222, pre12=0.240, pro11=0.219, pro12=0.220
+
+BASES NA PRE-PANDEMIA (mesmas quebras da especificacao principal)
+
+== medias_trimestrais
+  Estabilidade ao inicio da amostra (desde 2003 x desde 2008), corr. na janela comum:
+    Credito 11var lambda 0,05 : Cholesky +0.93  penalidade +0.98
+    Credito 11var lambda otimo: Cholesky +0.85  penalidade +0.80
+    EMBI 12var    lambda 0,05 : Cholesky -0.59  penalidade -0.65
+    EMBI 12var    lambda otimo: Cholesky +0.55  penalidade +0.77
+  Especificacoes de robustez (contrafactuais pontuais: expansao 2003T1-05T4 / crise 2008T2-09T1 / CODACE 2003T3-08T3):
+    Credito 12var lambda 0,05 : Cholesky +0.22 / -0.31 / +0.31 | penalidade +0.46 / -0.52 / +1.35
+    Credito 12var lambda otimo: Cholesky +0.75 / -1.21 / +1.67 | penalidade +3.06 / -1.80 / +5.60
+    EMBI 12var    lambda 0,05 : Cholesky +0.02 / -0.05 / +0.21 | penalidade -0.19 / -0.16 / +0.66
+    EMBI 12var    lambda otimo: Cholesky +2.48 / -1.15 / +1.85 | penalidade +2.46 / -1.25 / +5.81
+  Composicao do painel: corr. do hiato com o de 11 variaveis (2003T1-2019T4):
+    lambda 0,05 : +EMBI +0.987 | +FBKF +0.999 | +TT +0.998
+    lambda otimo: +EMBI +0.892 | +FBKF +0.998 | +TT +0.987
+  Janelas narrativas (EMBI, 12var): delta EMBI, aceitacao, corr. com a base, crise, expansao:
+    lambda 0,05  2008T3-T4 (base)   delta +1.90 aceit 12.500% corr +1.00 crise -0.12 exp -0.15
+    lambda 0,05  2008T2-T3          delta +0.57 aceit  3.226% corr +0.80 crise -0.14 exp -0.17
+    lambda 0,05  2015T2-T3          delta +0.68 aceit  4.000% corr +0.83 crise +0.05 exp -0.25
+    lambda 0,05  2015T3-T4          delta +0.89 aceit  8.000% corr +0.85 crise -0.05 exp -0.18
+    lambda otimo 2008T3-T4 (base)   delta +1.90 aceit  8.333% corr +1.00 crise -1.90 exp +1.11
+    lambda otimo 2008T2-T3          delta +0.57 aceit  0.855% corr +0.63 crise -1.22 exp +0.76
+    lambda otimo 2015T2-T3          delta +0.68 aceit  2.740% corr +0.87 crise -1.25 exp +0.94
+    lambda otimo 2015T3-T4          delta +0.89 aceit  3.125% corr +0.86 crise -1.08 exp +1.11
+
+== ultimo_mes_trimestre
+  Estabilidade ao inicio da amostra (desde 2003 x desde 2008), corr. na janela comum:
+    Credito 11var lambda 0,05 : Cholesky +0.89  penalidade +0.96
+    Credito 11var lambda otimo: Cholesky +0.78  penalidade +0.87
+    EMBI 12var    lambda 0,05 : Cholesky -0.50  penalidade -0.11
+    EMBI 12var    lambda otimo: Cholesky +0.27  penalidade +0.53
+  Especificacoes de robustez (contrafactuais pontuais: expansao 2003T1-05T4 / crise 2008T2-09T1 / CODACE 2003T3-08T3):
+    Credito 12var lambda 0,05 : Cholesky +0.15 / -0.31 / +0.16 | penalidade +0.26 / -0.44 / +0.86
+    Credito 12var lambda otimo: Cholesky +0.78 / -1.44 / +0.77 | penalidade +2.13 / -2.07 / +4.44
+    EMBI 12var    lambda 0,05 : Cholesky -0.12 / -0.05 / +0.21 | penalidade -0.53 / -0.04 / +0.32
+    EMBI 12var    lambda otimo: Cholesky +2.82 / -1.06 / +3.50 | penalidade +1.74 / -1.28 / +5.19
+  Composicao do painel: corr. do hiato com o de 11 variaveis (2003T1-2019T4):
+    lambda 0,05 : +EMBI +0.988 | +FBKF +0.997 | +TT +0.994
+    lambda otimo: +EMBI +0.858 | +FBKF +0.998 | +TT +0.989
+  Janelas narrativas (EMBI, 12var): delta EMBI, aceitacao, corr. com a base, crise, expansao:
+    lambda 0,05  2008T3-T4 (base)   delta +0.97 aceit 25.000% corr +1.00 crise +0.04 exp -0.21
+    lambda 0,05  2008T2-T3          delta +1.03 aceit  1.163% corr +0.74 crise -0.07 exp -0.38
+    lambda 0,05  2015T2-T3          delta +1.38 aceit  1.429% corr +0.82 crise +0.05 exp -0.39
+    lambda 0,05  2015T3-T4          delta +0.81 aceit  4.762% corr +0.79 crise -0.06 exp -0.30
+    lambda otimo 2008T3-T4 (base)   delta +0.97 aceit 20.000% corr +1.00 crise -1.10 exp +0.46
+    lambda otimo 2008T2-T3          delta +1.03 aceit  0.187% corr +0.71 crise -0.90 exp +0.97
+    lambda otimo 2015T2-T3          delta +1.38 aceit  0.269% corr +0.79 crise -0.90 exp +1.12
+    lambda otimo 2015T3-T4          delta +0.81 aceit  4.444% corr +0.81 crise -1.09 exp +1.61
